@@ -36,9 +36,16 @@ export const gitProbe: GitProbe = {
 		}
 		// Untracked files are changes too: a file added since the last pass and
 		// not yet committed has never been audited, and `git diff` will not
-		// mention it.
-		const untracked =
-			git(repoDir, ['ls-files', '--others', '--exclude-standard']) ?? '';
+		// mention it. A failed listing is "cannot tell", like a failed diff, not
+		// "no untracked files": the latter would leave those files unaudited.
+		const untracked = git(repoDir, [
+			'ls-files',
+			'--others',
+			'--exclude-standard',
+		]);
+		if (untracked === null) {
+			return null;
+		}
 		const paths = [...out.split('\n'), ...untracked.split('\n')]
 			.map(line => line.trim())
 			.filter(line => line.length > 0);

@@ -39,7 +39,11 @@ function filingCell(
 
 /** Every problem one record carries, as flat display lines. */
 function problemsOf(record: RunRecord): string[] {
-	return [...(record.packLoadErrors ?? []), ...record.targetErrors];
+	return [
+		...(record.packLoadErrors ?? []),
+		...(record.packRunErrors ?? []),
+		...record.targetErrors,
+	];
 }
 
 /**

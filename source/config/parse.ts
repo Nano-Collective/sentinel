@@ -126,6 +126,13 @@ function validateTarget(
 }
 
 /**
+ * The ceiling on `model.timeout_minutes`. GitHub kills a job after six hours,
+ * and a run audits every pack in turn, so one pack allowed longer than this is
+ * a typo (seconds written as minutes), not a plan.
+ */
+const MAX_TIMEOUT_MINUTES = 120;
+
+/**
  * Provider names the model runner will accept.
  *
  * Nanocoder validates `--provider` against this exact shape and exits before
@@ -200,6 +207,23 @@ function validateModel(
 				checkProviderName(fb.provider, 'model.fallback.provider', errors);
 				model.fallback = {provider: fb.provider, model: fb.model};
 			}
+		}
+	}
+
+	if (value.timeout_minutes !== undefined) {
+		const minutes = value.timeout_minutes;
+		if (
+			typeof minutes !== 'number' ||
+			!Number.isFinite(minutes) ||
+			minutes <= 0 ||
+			minutes > MAX_TIMEOUT_MINUTES
+		) {
+			errors.push({
+				field: 'model.timeout_minutes',
+				message: `model.timeout_minutes must be a number of minutes above 0 and at most ${MAX_TIMEOUT_MINUTES}`,
+			});
+		} else {
+			model.timeoutMinutes = minutes;
 		}
 	}
 

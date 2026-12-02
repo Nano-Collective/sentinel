@@ -101,6 +101,15 @@ export async function expandTargets(
 		}
 
 		const matched = repos.filter(repo => matchesGlob(pattern, repo));
+		if (matched.length === 0) {
+			// A typo'd or stale pattern audits nothing. Without this it was the
+			// one expansion anomaly that left no trace, so the run succeeded over
+			// fewer repositories than the operator configured.
+			errors.push(
+				`pattern "${pattern}" matched none of the ${repos.length} repositories listed for "${owner}"`,
+			);
+			continue;
+		}
 		for (const repo of matched) {
 			addRepo(byRepo, repo, target);
 		}

@@ -110,6 +110,12 @@ export function buildRunRecord(
 		});
 	}
 
+	if (report.packRunErrors.length > 0) {
+		record.packRunErrors = report.packRunErrors.map(
+			({repo, pack, reason}) => `${repo}: ${pack} — ${reason}`,
+		);
+	}
+
 	if (report.filed) {
 		const filing: FilingSummary = {
 			filed: 0,

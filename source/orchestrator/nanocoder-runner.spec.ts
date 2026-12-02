@@ -6,6 +6,7 @@ import {
 	parseNanocoderReport,
 	resolveModelId,
 	resolveProvider,
+	timeoutMs,
 } from './nanocoder-runner.js';
 
 console.log('\norchestrator/nanocoder-runner.spec.ts');
@@ -152,4 +153,11 @@ test('the prompt never travels through argv', t => {
 		args.some(arg => arg.length > 1000 && arg !== huge),
 		'an oversized argument other than the file path',
 	);
+});
+
+test('the timeout comes from model.timeout_minutes, defaulting to ten minutes', t => {
+	t.is(timeoutMs(MODEL), 600_000);
+	t.is(timeoutMs({...MODEL, timeoutMinutes: 25}), 1_500_000);
+	// An explicit per-call timeout still wins.
+	t.is(timeoutMs({...MODEL, timeoutMinutes: 25}, {timeoutMs: 1000}), 1000);
 });

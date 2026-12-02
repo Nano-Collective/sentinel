@@ -183,6 +183,39 @@ model:
 	t.true(result.errors.some(e => e.field === 'model.fallback'));
 });
 
+function withTimeout(value: string): string {
+	return `
+targets:
+  - repo: a/b
+    rule_packs: [p]
+model:
+  provider: ollama
+  model: llama3.1
+  timeout_minutes: ${value}
+`;
+}
+
+test('model.timeout_minutes is read in minutes', t => {
+	const result = parseConfig(withTimeout('25'));
+	t.true(result.valid);
+	t.is(result.config?.model.timeoutMinutes, 25);
+});
+
+test('model.timeout_minutes is optional', t => {
+	t.is(parseConfig(FULL_CONFIG).config?.model.timeoutMinutes, undefined);
+});
+
+test('model.timeout_minutes rejects zero, negatives, text and absurd values', t => {
+	for (const bad of ['0', '-5', '"ten"', '600']) {
+		const result = parseConfig(withTimeout(bad));
+		t.false(result.valid, bad);
+		t.true(
+			result.errors.some(e => e.field === 'model.timeout_minutes'),
+			bad,
+		);
+	}
+});
+
 test('a target defaults to non-incremental', t => {
 	// Opt-in, not opt-out: skipping files is a trade the operator makes on a
 	// repository they know, and an absent key must never make it for them.

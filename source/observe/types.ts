@@ -125,4 +125,12 @@ export interface RunRecord {
 	 * or "nothing ran" from the record alone.
 	 */
 	packLoadErrors?: string[];
+	/**
+	 * Packs that loaded but audited nothing (the model call failed, timed out,
+	 * or never produced valid output), as `repo: pack — reason` lines.
+	 * Optional for the same reason as `packLoadErrors`. Without it the record
+	 * kept only `ok: false` on the pack, so a run that audited nothing read as
+	 * a clean one and the reason was gone once the step summary expired.
+	 */
+	packRunErrors?: string[];
 }

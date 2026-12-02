@@ -45,6 +45,16 @@ export function resolveProvider(
 	return model.provider;
 }
 
+/** The run's timeout: the caller's, then `model.timeout_minutes`, then the default. */
+export function timeoutMs(
+	model: ModelConfig,
+	options: RunnerOptions = {},
+): number {
+	if (options.timeoutMs !== undefined) return options.timeoutMs;
+	if (model.timeoutMinutes !== undefined) return model.timeoutMinutes * 60_000;
+	return DEFAULT_TIMEOUT_MS;
+}
+
 /**
  * Build the Nanocoder argv for a run. Pure and tested; the spawn itself is not.
  */
@@ -210,7 +220,7 @@ export const nanocoderRunner: ModelRunner = {
 					cwd: options.cwd,
 					encoding: 'utf8',
 					stdio: ['ignore', 'pipe', 'pipe'],
-					timeout: options.timeoutMs ?? DEFAULT_TIMEOUT_MS,
+					timeout: timeoutMs(model, options),
 					env: buildNanocoderEnv(process.env, options.configDir),
 					maxBuffer: 64 * 1024 * 1024,
 				},
@@ -240,7 +250,7 @@ export const nanocoderRunner: ModelRunner = {
 				return {
 					ok: false,
 					output: result.stdout ?? '',
-					error: 'nanocoder timed out',
+					error: `nanocoder timed out after ${Math.round(timeoutMs(model, options) / 60_000)} minute(s). A large pack on a slow model can need longer: raise model.timeout_minutes in sentinel.yaml`,
 				};
 			}
 			return {
