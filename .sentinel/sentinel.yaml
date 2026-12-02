@@ -34,6 +34,10 @@ severity_threshold: high
 model:
   provider: minimax-coding
   model: MiniMax-M3.1-Flash
+  # A replay with the scoped prompt (PR #69) finished untrusted-content in 11
+  # minutes and silent-failure in 21, both over the 10-minute default. 30
+  # leaves headroom without letting a pack that never converges run all day.
+  timeout_minutes: 30
 
 issues:
   label: sentinel
