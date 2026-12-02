@@ -84,6 +84,23 @@ test('records an error when listing fails', async t => {
 	t.true(result.errors[0]?.includes('gh auth expired'));
 });
 
+test('records an error for a pattern that matches no repositories', async t => {
+	// A typo'd pattern used to audit nothing and leave no trace, so the run
+	// succeeded over fewer repositories than were configured.
+	const targets: Target[] = [
+		{pattern: 'my-org/web-*', rulePacks: ['web']},
+		{pattern: 'my-org/wbe-*', rulePacks: ['web']},
+	];
+	const l = lister({'my-org': ['my-org/web-app', 'my-org/api']});
+	const result = await expandTargets(targets, l);
+	t.deepEqual(
+		result.targets.map(target => target.repo),
+		['my-org/web-app'],
+	);
+	t.is(result.errors.length, 1);
+	t.true(result.errors[0]?.includes('"my-org/wbe-*" matched none of the 2'));
+});
+
 test('a target opting in to incremental carries the flag through', async t => {
 	const result = await expandTargets([
 		{repo: 'my-org/a', rulePacks: ['p'], incremental: true},

@@ -100,8 +100,12 @@ export interface CheckoutProbe {
 	isDirectory(path: string): boolean;
 	/** True if the path exists at all (file or directory). */
 	exists(path: string): boolean;
-	/** Entry names directly under the directory. */
-	entries(path: string): string[];
+	/**
+	 * Entry names directly under the directory, or null when it can't be
+	 * listed. Null is not "empty": an empty directory is treated as absent and
+	 * cloned into, which an unreadable one must not be.
+	 */
+	entries(path: string): string[] | null;
 	/** The checkout's `origin` remote URL, or null if it has none. */
 	originUrl(path: string): string | null;
 }
@@ -132,7 +136,14 @@ export function inspectCheckout(
 			reason: `${dir} exists but is not a directory`,
 		};
 	}
-	if (probe.entries(dir).length === 0) {
+	const entries = probe.entries(dir);
+	if (entries === null) {
+		return {
+			kind: 'unusable',
+			reason: `${dir} exists but cannot be listed (check its permissions), so it cannot be confirmed as a checkout of ${repo}`,
+		};
+	}
+	if (entries.length === 0) {
 		// An empty directory is almost always our own interrupted clone, and git
 		// clones happily into one. Treat it as absent rather than as a checkout.
 		return {kind: 'absent'};
@@ -177,11 +188,11 @@ const fsCheckoutProbe: CheckoutProbe = {
 	exists(path: string): boolean {
 		return existsSync(path);
 	},
-	entries(path: string): string[] {
+	entries(path: string): string[] | null {
 		try {
 			return readdirSync(path);
 		} catch {
-			return [];
+			return null;
 		}
 	},
 	originUrl(path: string): string | null {

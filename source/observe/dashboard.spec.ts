@@ -198,6 +198,16 @@ test('rule packs that failed to load appear in the banner', t => {
 	t.true(html.includes('broken.md'));
 });
 
+test('packs that audited nothing appear in the banner', t => {
+	// A run where every pack's model call failed has zero findings; without
+	// this the dashboard rendered it exactly like a clean estate.
+	const html = renderDashboard([
+		record({packRunErrors: ['org/a: silent-failure — run error: timed out']}),
+	]);
+	t.true(html.includes('did not complete'));
+	t.true(html.includes('silent-failure'));
+});
+
 test('the banner reflects the latest run, not an older one', t => {
 	const html = renderDashboard([
 		record({timestamp: '2026-07-22T06:00:00.000Z'}),
@@ -212,9 +222,10 @@ test('the problems column counts every channel', t => {
 		record({
 			targetErrors: ['a', 'b'],
 			packLoadErrors: ['c'],
+			packRunErrors: ['d'],
 		}),
 	]);
-	t.true(html.includes('<td class="num problems">3</td>'));
+	t.true(html.includes('<td class="num problems">4</td>'));
 });
 
 test('a run with no problems shows a dot in the problems column', t => {

@@ -246,6 +246,31 @@ test('a pack that failed to load is carried into the durable record', t => {
 	t.deepEqual(built.packLoadErrors, ['broken.md — name: missing']);
 });
 
+test('a pack that audited nothing is carried into the record with its reason', t => {
+	// Before this the record kept only `ok: false` on the pack. Every scheduled
+	// self-audit that timed out committed a record with no reason in it.
+	const built = buildRunRecord(
+		report({
+			packRunErrors: [
+				{
+					repo: 'org/a',
+					pack: 'untrusted-content',
+					reason: 'run error: nanocoder timed out',
+				},
+			],
+		}),
+		TS,
+		'live',
+	);
+	t.deepEqual(built.packRunErrors, [
+		'org/a: untrusted-content — run error: nanocoder timed out',
+	]);
+});
+
+test('a clean run records no packRunErrors field at all', t => {
+	t.false('packRunErrors' in buildRunRecord(report(), TS, 'live'));
+});
+
 test('a pack load error with no detail still records the file', t => {
 	const built = buildRunRecord(
 		report({packLoadErrors: [{file: 'broken.md', errors: []}]}),

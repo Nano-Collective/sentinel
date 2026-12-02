@@ -50,7 +50,7 @@ A list of repositories to audit. Each entry is either an explicit `repo:` or a `
 | Key | Description |
 | --- | --- |
 | `repo` | A single `owner/name` repository. |
-| `pattern` | A glob matching multiple repositories in the org. Combine with allow/deny as needed. |
+| `pattern` | A glob matching multiple repositories in the org. Combine with allow/deny as needed. A pattern that matches no repositories is reported as a run problem, so a typo can't quietly audit nothing. |
 | `rule_packs` | The list of pack names (from `rule-packs/`) to run against this target. |
 | `incremental` | Re-audit only files that changed since the last successful pass. Off by default — see below. |
 
@@ -104,6 +104,7 @@ Which Nanocoder provider to use. **Local-first is the intended posture**: `ollam
 | `provider` | The provider to run against. Passed to Nanocoder as `--provider`, so it must name one Nanocoder knows — a built-in, or an entry in your `agents.config.json` — and must be spelled with **letters, digits, hyphens and underscores only**. Nanocoder rejects anything else outright, so `sentinel.yaml` refuses it at load rather than at the first model call. Name the entry in `agents.config.json` to match: `minimax-coding`, not `MiniMax Coding`. |
 | `model` | The model id, which must be one that provider offers. |
 | `fallback` | Optional `provider` + `model` used only when the primary struggles. Switching to it switches both. |
+| `timeout_minutes` | Optional. How long one pack's model run may take before it's stopped and reported as having audited nothing. Default `10`, maximum `120`. A large pack on a slow or rate-limited model can need longer. |
 
 **Where the key lives.** `sentinel.yaml` names *which* model to run; the wiring that reaches it — endpoint, API key — lives in `agents.config.json`, which is the file Nanocoder reads. Reference the key there by name (`"apiKey": "${SENTINEL_MODEL_KEY}"`) and set that name as an Actions secret; never inline it.
 

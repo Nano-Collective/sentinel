@@ -72,7 +72,7 @@ test('remoteMatchesRepo compares identity, not spelling', t => {
 function probe(
 	state: {
 		paths?: Record<string, 'dir' | 'file'>;
-		entries?: Record<string, string[]>;
+		entries?: Record<string, string[] | null>;
 		origin?: string | null;
 	} = {},
 ): CheckoutProbe {
@@ -80,7 +80,8 @@ function probe(
 	return {
 		exists: path => path in paths,
 		isDirectory: path => paths[path] === 'dir',
-		entries: path => state.entries?.[path] ?? [],
+		entries: path =>
+			state.entries && path in state.entries ? state.entries[path] : [],
 		originUrl: () => state.origin ?? null,
 	};
 }
@@ -100,6 +101,20 @@ test('an empty directory is treated as absent, not as a checkout', t => {
 		probe({paths: {[DIR]: 'dir'}, entries: {[DIR]: []}}),
 	);
 	t.deepEqual(state, {kind: 'absent'});
+});
+
+test('a directory that cannot be listed is unusable, not absent', t => {
+	// A failed listing used to read as an empty directory, which is treated as
+	// absent and cloned into.
+	const state = inspectCheckout(
+		'my-org/prog',
+		DIR,
+		probe({paths: {[DIR]: 'dir'}, entries: {[DIR]: null}}),
+	);
+	t.is(state.kind, 'unusable');
+	t.true(
+		state.kind === 'unusable' && state.reason.includes('cannot be listed'),
+	);
 });
 
 test('a checkout of the right repo is usable', t => {

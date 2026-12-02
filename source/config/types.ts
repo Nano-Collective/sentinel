@@ -45,6 +45,11 @@ export interface ModelConfig {
 	provider: string;
 	model: string;
 	fallback?: ModelFallback;
+	/**
+	 * How long one pack's model run may take, in minutes, before it is killed
+	 * and reported as audited nothing. Absent means the runner's default.
+	 */
+	timeoutMinutes?: number;
 }
 
 /** Controls how findings are filed as issues. */
