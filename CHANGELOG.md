@@ -1,3 +1,47 @@
+## 0.1.0-alpha.9
+
+### Patch Changes
+
+- **The per-pack model timeout is configurable.** Each pack's model run was
+  capped at a fixed 10 minutes, which a large pack on a slow or rate-limited
+  model can exceed, and the run then audits nothing. Set
+  `model.timeout_minutes` in `sentinel.yaml` (default 10, maximum 120). The
+  timeout error now names the limit that was hit and the setting to raise.
+- **The run record and dashboard now say why a pack audited nothing.** A pack
+  whose model call failed, timed out or never produced valid output was kept
+  in the committed record only as `ok: false` on the pack, with no reason, and
+  the dashboard's problems column ignored it. A run that audited nothing
+  therefore read as a clean estate once the step summary expired. The record
+  now carries `packRunErrors` (`repo: pack — reason`), and the dashboard
+  counts and shows them alongside load and target errors. Found by Sentinel
+  auditing itself (#62, #63).
+- **A target pattern that matches no repositories is reported.** A typo'd or
+  stale `pattern:` used to audit nothing and leave no trace, so the run
+  succeeded over fewer repositories than were configured. It is now a run
+  problem naming the pattern (#64).
+- **An unreadable workspace directory is reported as unreadable.** A failed
+  directory listing was read as an empty directory, which is treated as
+  absent and cloned into. It is now an unusable checkout with a reason (#65).
+- **Incremental scanning takes a full pass when it can't list untracked
+  files.** A failed `git ls-files` was read as "no untracked files", so a new,
+  uncommitted file could be left out of the changed set. It now reads as
+  "cannot tell", like a failed `git diff` (#66).
+- **Packs stop timing out by exploring the repository.** The prompt never
+  said whether the files under audit were the whole scope, and a model with
+  read tools took them as a sample. It re-read files already in the prompt,
+  surveyed the rest of the repository, and kept reconsidering the same
+  candidates until the per-pack timeout cut it off with nothing reported.
+  Each tool round also re-sends the whole prompt, so the exploration cost
+  far more than the audit. The prompt now says, before the files, that they
+  are the complete scope, shown in full, and that another file is worth
+  reading only to settle one specific finding.
+- **The generated `agents.config.json` disables four more Nanocoder tools:**
+  `browser` (network access), and `write_tasks`, `write_walkthrough` and
+  `lsp_format_document` (they write files). These tools ship in Nanocoder
+  1.32, and an audit over untrusted code has no use for any of them.
+
+  **If you upgrade:** existing installs keep their `agents.config.json`. Add
+  those four names to `disabledTools` yourself.
 ## 0.1.0-alpha.8
 
 ### Patch Changes
