@@ -140,3 +140,18 @@ test('the output contract bounds what comes before the array, not just after', t
 	t.true(prompt.includes('Write nothing before the fence either.'));
 	t.true(prompt.includes('Do not narrate the analysis'));
 });
+
+test('the prompt says the listed files are the whole scope', t => {
+	// "Files under audit" alone read to a model with read tools as a sample of
+	// the repository: it re-read the listed files, surveyed the rest, and
+	// timed out with nothing reported. The scope has to be stated, and it
+	// has to come before the files.
+	const {prompt} = buildAuditPrompt({
+		pack: pack(),
+		files: [{path: 'programs/a.rs', content: 'fn main() {}'}],
+	});
+	const scope = prompt.indexOf('complete scope of this audit');
+	t.true(scope > prompt.indexOf('## Files under audit'));
+	t.true(scope < prompt.indexOf('===== FILE: programs/a.rs'));
+	t.true(prompt.includes('do not survey'));
+});

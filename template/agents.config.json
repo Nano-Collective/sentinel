@@ -12,6 +12,10 @@
       "git_add",
       "git_commit",
       "git_pr",
+      "write_tasks",
+      "write_walkthrough",
+      "lsp_format_document",
+      "browser",
       "ask_user"
     ],
     "providers": [
