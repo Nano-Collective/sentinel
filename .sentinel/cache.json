@@ -1,4 +1,17 @@
 {
   "version": 1,
-  "repos": []
+  "repos": [
+    {
+      "repo": "Nano-Collective/sentinel",
+      "packs": [
+        {
+          "pack": "silent-failure",
+          "packVersion": "1.0.0",
+          "bodyHash": "347b40c0f633beec",
+          "dependencyHash": "e3b0c44298fc1c14",
+          "sha": "5de2966c27adbffff0b76e5e3fcdbf73d416d779"
+        }
+      ]
+    }
+  ]
 }
