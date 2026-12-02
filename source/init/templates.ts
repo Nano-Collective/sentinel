@@ -297,6 +297,11 @@ export function nanocoderConfig(options: InitOptions): string {
 					'git_add',
 					'git_commit',
 					'git_pr',
+					'write_tasks',
+					'write_walkthrough',
+					'lsp_format_document',
+					// Drives a browser: network access by another name.
+					'browser',
 					// Blocks forever on a non-interactive run.
 					'ask_user',
 				],

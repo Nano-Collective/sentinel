@@ -27,6 +27,24 @@ function formatFile(file: SourceFile): string {
 	].join('\n');
 }
 
+/**
+ * Sets the scope before the files, so the model doesn't have to guess it.
+ * Without this, a model with read tools took "files under audit" as a sample
+ * of the repository: it re-read files that were already in the prompt,
+ * surveyed the rest of the tree, and kept reconsidering the same candidates
+ * until the per-pack timeout cut it off with nothing reported. Every tool
+ * round also re-sends the whole prompt, so on a large pack the exploration
+ * cost more than the audit. Reading another file stays allowed, but only to
+ * settle a specific finding.
+ */
+const AUDIT_SCOPE = [
+	'These files are the complete scope of this audit, shown in full. Report',
+	'findings only in them. Do not re-read them with tools, and do not survey',
+	'the rest of the repository. Look at another file only to settle one',
+	'specific candidate finding (for example, how a caller handles a value one',
+	'of these files returns). Decide each candidate once, then move on.',
+].join('\n');
+
 function quotedList(values: readonly string[]): string {
 	return values.map(value => `"${value}"`).join(', ');
 }
@@ -139,7 +157,7 @@ export function buildAuditPrompt(input: PromptInput): PromptResult {
 			'## Files under audit',
 			'',
 			included.length > 0
-				? included.map(formatFile).join('\n\n')
+				? [AUDIT_SCOPE, '', included.map(formatFile).join('\n\n')].join('\n')
 				: "No files matched this pack's applies_to scope; report no findings.",
 		].join('\n'),
 	);

@@ -198,6 +198,10 @@ test('the audit agent cannot write, execute, or reach the network', t => {
 		'string_replace',
 		'diff_edit',
 		'git_commit',
+		'write_tasks',
+		'write_walkthrough',
+		'lsp_format_document',
+		'browser',
 		'ask_user',
 	]) {
 		t.true(disabled.has(tool), `${tool} is not disabled`);
