@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "timestamp": "2026-12-06T16:11:27.390Z",
+  "mode": "live",
+  "repos": [
+    {
+      "repo": "Nano-Collective/sentinel",
+      "findings": 0,
+      "bySeverity": {
+        "low": 0,
+        "medium": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "packs": [
+        {
+          "pack": "silent-failure",
+          "version": "1.0.0",
+          "findings": 0,
+          "ok": false
+        },
+        {
+          "pack": "untrusted-content",
+          "version": "1.0.0",
+          "findings": 0,
+          "ok": false
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "repos": 1,
+    "findings": 0,
+    "bySeverity": {
+      "low": 0,
+      "medium": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "usage": {
+      "requests": 4,
+      "durationMs": 4044912,
+      "promptTokens": 280839,
+      "outputTokens": 108559
+    }
+  },
+  "targetErrors": [],
+  "packRunErrors": [
+    "Nano-Collective/sentinel: silent-failure — malformed output after 2 attempt(s) (1 validation error(s))",
+    "Nano-Collective/sentinel: untrusted-content — run error: nanocoder timed out after 30 minute(s). A large pack on a slow model can need longer: raise model.timeout_minutes in sentinel.yaml"
+  ],
+  "filing": {
+    "filed": 0,
+    "touched": 0,
+    "incremented": 3,
+    "suppressed": 0,
+    "suppressedByOverride": 0,
+    "resolved": 0
+  }
+}
