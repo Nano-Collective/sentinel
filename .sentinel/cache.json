@@ -9,7 +9,14 @@
           "packVersion": "1.0.0",
           "bodyHash": "347b40c0f633beec",
           "dependencyHash": "e3b0c44298fc1c14",
-          "sha": "6616d7ef05947df216fdc42d799d0f8cbb3a564a"
+          "sha": "8b7db52498970eeb5c83fb1380526a62b22637d4"
+        },
+        {
+          "pack": "untrusted-content",
+          "packVersion": "1.0.0",
+          "bodyHash": "8943bdac64ff6851",
+          "dependencyHash": "e3b0c44298fc1c14",
+          "sha": "8b7db52498970eeb5c83fb1380526a62b22637d4"
         }
       ]
     }
