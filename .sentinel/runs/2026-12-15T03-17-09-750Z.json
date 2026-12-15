@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "timestamp": "2026-12-15T03:17:09.750Z",
+  "mode": "live",
+  "repos": [
+    {
+      "repo": "Nano-Collective/sentinel",
+      "findings": 5,
+      "bySeverity": {
+        "low": 0,
+        "medium": 0,
+        "high": 4,
+        "critical": 1
+      },
+      "packs": [
+        {
+          "pack": "silent-failure",
+          "version": "1.0.0",
+          "findings": 0,
+          "ok": false
+        },
+        {
+          "pack": "untrusted-content",
+          "version": "1.0.0",
+          "findings": 5,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "repos": 1,
+    "findings": 5,
+    "bySeverity": {
+      "low": 0,
+      "medium": 0,
+      "high": 4,
+      "critical": 1
+    },
+    "usage": {
+      "requests": 3,
+      "durationMs": 2412881,
+      "promptTokens": 223317,
+      "outputTokens": 75067
+    }
+  },
+  "targetErrors": [],
+  "packRunErrors": [
+    "Nano-Collective/sentinel: silent-failure — malformed output after 2 attempt(s) (1 validation error(s))"
+  ],
+  "filing": {
+    "filed": 1,
+    "touched": 4,
+    "incremented": 5,
+    "suppressed": 0,
+    "suppressedByOverride": 0,
+    "resolved": 0
+  }
+}
