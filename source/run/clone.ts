@@ -13,6 +13,7 @@
 import {spawnSync} from 'node:child_process';
 import {existsSync, readdirSync, statSync} from 'node:fs';
 import {join} from 'node:path';
+import {buildGhEnv} from '../issues/gh-env.js';
 
 /** Build the `gh repo clone` argv for a shallow single-branch clone. */
 export function buildCloneArgs(repo: string, dir: string): string[] {
@@ -229,7 +230,7 @@ export async function prepareRepo(
 	const run = spawnSync('gh', buildCloneArgs(repo, dir), {
 		encoding: 'utf8',
 		stdio: ['ignore', 'pipe', 'pipe'],
-		env: process.env,
+		env: buildGhEnv(process.env),
 	});
 	if (run.error) {
 		const code = (run.error as NodeJS.ErrnoException).code;
