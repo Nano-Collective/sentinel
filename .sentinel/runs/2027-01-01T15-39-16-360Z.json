@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "timestamp": "2027-01-01T15:39:16.360Z",
+  "mode": "live",
+  "repos": [
+    {
+      "repo": "Nano-Collective/sentinel",
+      "findings": 7,
+      "bySeverity": {
+        "low": 0,
+        "medium": 0,
+        "high": 4,
+        "critical": 3
+      },
+      "packs": [
+        {
+          "pack": "silent-failure",
+          "version": "1.0.0",
+          "findings": 3,
+          "ok": true
+        },
+        {
+          "pack": "untrusted-content",
+          "version": "1.0.0",
+          "findings": 4,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "repos": 1,
+    "findings": 7,
+    "bySeverity": {
+      "low": 0,
+      "medium": 0,
+      "high": 4,
+      "critical": 3
+    },
+    "usage": {
+      "requests": 3,
+      "durationMs": 1131137,
+      "promptTokens": 199319,
+      "outputTokens": 8397
+    }
+  },
+  "targetErrors": [],
+  "filing": {
+    "filed": 2,
+    "touched": 5,
+    "incremented": 5,
+    "suppressed": 0,
+    "suppressedByOverride": 0,
+    "resolved": 0
+  }
+}
