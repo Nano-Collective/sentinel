@@ -100,6 +100,10 @@ If a provider reads its key straight from the environment instead of through a p
     SENTINEL_PASSTHROUGH_ENV: OPENAI_API_KEY
 ```
 
+### What the `gh` subprocess can see
+
+Sentinel lists repositories, clones them and files issues through the GitHub CLI. That process gets the GitHub token, and it gets an allowlist too: the process essentials above, the variables `gh` reads for authentication and its own settings, custom CA bundles, and the SSH settings git needs to clone. Your model credentials, the Actions OIDC token and any registry or cloud credentials in the workflow environment are dropped. `SENTINEL_PASSTHROUGH_ENV` applies to the model subprocess only.
+
 ## Observability and run history
 
 There is no database. Run history is:

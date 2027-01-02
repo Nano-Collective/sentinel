@@ -5,6 +5,7 @@
  */
 
 import {spawnSync} from 'node:child_process';
+import {buildGhEnv} from '../issues/gh-env.js';
 
 /** Lists the repositories under a GitHub owner (org or user). */
 export interface RepoLister {
@@ -40,7 +41,7 @@ export const ghRepoLister: RepoLister = {
 		const result = spawnSync('gh', buildRepoListArgs(owner), {
 			encoding: 'utf8',
 			stdio: ['ignore', 'pipe', 'pipe'],
-			env: process.env,
+			env: buildGhEnv(process.env),
 		});
 		if (result.error) {
 			const code = (result.error as NodeJS.ErrnoException).code;

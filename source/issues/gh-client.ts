@@ -6,6 +6,7 @@
  */
 
 import {spawnSync} from 'node:child_process';
+import {buildGhEnv} from './gh-env.js';
 import type {
 	CreatedIssue,
 	CreateIssueParams,
@@ -132,7 +133,7 @@ function runGh(args: string[]): {
 	const result = spawnSync('gh', args, {
 		encoding: 'utf8',
 		stdio: ['ignore', 'pipe', 'pipe'],
-		env: process.env,
+		env: buildGhEnv(process.env),
 	});
 	if (result.error) {
 		const code = (result.error as NodeJS.ErrnoException).code;
