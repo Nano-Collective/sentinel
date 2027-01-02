@@ -5,18 +5,18 @@
       "repo": "Nano-Collective/sentinel",
       "packs": [
         {
-          "pack": "silent-failure",
-          "packVersion": "1.0.0",
-          "bodyHash": "347b40c0f633beec",
-          "dependencyHash": "e3b0c44298fc1c14",
-          "sha": "766a7eba61ebcff3932b6bc278fcb5c46eb2d97c"
-        },
-        {
           "pack": "untrusted-content",
           "packVersion": "1.0.0",
           "bodyHash": "8943bdac64ff6851",
           "dependencyHash": "e3b0c44298fc1c14",
           "sha": "766a7eba61ebcff3932b6bc278fcb5c46eb2d97c"
+        },
+        {
+          "pack": "silent-failure",
+          "packVersion": "1.0.0",
+          "bodyHash": "347b40c0f633beec",
+          "dependencyHash": "e3b0c44298fc1c14",
+          "sha": "0f9bd9c282c0882fa48cdb07f853b376320019fa"
         }
       ]
     }
